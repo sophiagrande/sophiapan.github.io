@@ -154,7 +154,17 @@ img, video { display: block; max-width: 100%; }
   gap: clamp(10px, .9722vw, 14px);
   margin-bottom: clamp(2px, .2778vw, 4px);
 }
-.project-tile:hover .tile-caption { text-decoration: underline; }
+.tile-detail {
+  opacity: 0;
+  translate: 0 .3em;
+}
+.project-tile:focus-visible .tile-detail {
+  opacity: 1;
+  translate: none;
+}
+.project-strip:has(.project-tile:focus-visible) .project-tile:not(:focus-visible) {
+  opacity: .25;
+}
 .tile-image {
   position: relative;
   overflow: hidden;
@@ -292,6 +302,8 @@ img, video { display: block; max-width: 100%; }
   .project-tile .tile-image {
     transition: height 360ms cubic-bezier(.22, .75, .25, 1), opacity 260ms ease-out;
   }
+  .project-tile { transition: opacity 260ms ease-out; }
+  .tile-detail { transition: opacity 260ms ease-out, translate 260ms ease-out; }
   .project-index a,
   .strip-controls button,
   .work-index-page .site-nav a { transition: color 220ms ease-out, opacity 220ms ease-out; }
@@ -301,9 +313,17 @@ img, video { display: block; max-width: 100%; }
   ::view-transition-old(root) { animation-duration: 160ms; }
   ::view-transition-new(root) { animation-duration: 260ms; }
 }
-@media (any-hover: hover) {
-  .project-tile:hover .tile-image { opacity: .86; }
-  .project-strip.is-dragging .tile-image { opacity: 1; }
+@media (hover: hover) {
+  .project-strip:not(.is-dragging):has(.project-tile:hover) .project-tile:not(:hover) {
+    opacity: .25;
+  }
+  .project-strip:not(.is-dragging) .project-tile:hover {
+    opacity: 1;
+  }
+  .project-strip:not(.is-dragging) .project-tile:hover .tile-detail {
+    opacity: 1;
+    translate: none;
+  }
 }
 
 .project-tile[hidden] { display: none; }
