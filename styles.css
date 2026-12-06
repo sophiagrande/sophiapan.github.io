@@ -748,6 +748,7 @@ img, video { display: block; max-width: 100%; }
   object-fit: cover;
   -webkit-user-drag: none;
 }
+.play-row-track[aria-labelledby="play-social"] img { object-fit: contain; }
 .play-reel { border-radius: 10px; }
 
 @media (max-width: 700px) {
@@ -756,12 +757,4 @@ img, video { display: block; max-width: 100%; }
   .play-caption { max-width: min(100% - var(--index-gutter), 430px); font-size: 15px; }
   .play-row-track { scroll-snap-type: x proximity; }
   .play-row-track :is(img, video) { scroll-snap-align: start; }
-}
-
-@media (min-width: 701px) {
-  .play-row-track[aria-labelledby="play-social"] { --row-prefix-width: 848.76; }
-  .play-row-track[aria-labelledby="play-social"]::after {
-    content: "";
-    flex: 0 0 max(0px, calc(100% - var(--play-row-height) * var(--row-prefix-width) / 395));
-  }
 }
