@@ -3,34 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sophia Pan’s creative advertising and design portfolio.">
   <title>Play — Sophia Pan</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
+  <script defer src="gallery.js"></script>
 </head>
-<body class="bookshelf-page">
+<body class="work-page play-page">
   <header class="site-header" data-site-header></header>
-  <main id="work">
-    <h1 class="visually-hidden">Sophia Pan’s portfolio</h1>
-    <div class="bookshelf" aria-label="Selected work">
-      <span class="book book-leaning-black" aria-hidden="true"></span>
-      <span class="book book-leaning-pink" aria-hidden="true"></span>
-      <a class="book book-bumble" href="projects/?work=bumble" aria-label="Bumble">
-        <img src="assets/bookshelf/bumble.png" alt="">
+  <main class="work-index">
+    <h1 class="visually-hidden">Play</h1>
+    <ul class="play-project-index" aria-label="Play categories">
+      <li aria-current="true">All</li>
+      <li>Elegantees</li>
+      <li>Social Media</li>
+      <li>Photography</li>
+      <li>Other</li>
+    </ul>
+    <div class="work-gallery project-strip" role="region" aria-label="Play gallery" tabindex="0">
+      <a class="project-tile" href="projects/?work=bumble">
+        <span class="tile-caption"><span>01</span><span class="tile-title">Bumble</span></span>
+        <div class="tile-image work-bumble" style="--tile-ratio: 501.064 / 314">
+          <img class="work-image" src="assets/bumble/hero.png" alt="">
+          <div class="work-notification" aria-hidden="true">
+            <img src="assets/bumble/icon.png" alt="">
+            <div><strong>Bumble</strong><br>You make my heart bloom like tiny spring buds…</div>
+            <span class="notification-time">now</span>
+          </div>
+          <span class="work-tagline" aria-hidden="true">every <em>bzzz</em> could be the one.</span>
+        </div>
       </a>
-      <span class="book book-pink-top" aria-hidden="true"></span>
-      <a class="book book-vietnam" href="projects/?work=vietnam">Made in Vietnam</a>
-      <a class="book book-bai" href="projects/?work=bai" aria-label="Drink Bai">
-        <img src="assets/bookshelf/bai.png" alt="">
+      <a class="project-tile" href="projects/?work=vietnam">
+        <span class="tile-caption"><span>02</span><span class="tile-title">Made in Vietnam</span></span>
+        <div class="tile-image work-vietnam" style="--tile-ratio: 503.157 / 314">
+          <img class="work-image" src="assets/work/vietnam.png" alt="">
+        </div>
       </a>
-      <span class="book book-pink-bottom" aria-hidden="true"></span>
-      <a class="book book-ferry" href="projects/?work=ferry" aria-label="NYC Ferry">
-        <img src="assets/bookshelf/ferry.png" alt="">
-      </a>
-      <a class="book book-typeface" href="projects/?work=typeface" aria-label="Typeface">
-        <img src="assets/bookshelf/typeface.png" alt="">
-      </a>
-      <div class="shelf-line" aria-hidden="true"></div>
     </div>
   </main>
 </body>

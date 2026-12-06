@@ -11,9 +11,9 @@ header.innerHTML = `
   ${headerHome}
   <nav class="site-nav" aria-label="Main navigation">
     <a href="${work.href}"${document.body.classList.contains("work-index-page") ? ' aria-current="page"' : ""}>Work</a>
-    <a href="${new URL("play.html", base)}">Play</a>
+    <a href="${new URL("play.html", base)}"${document.body.classList.contains("play-page") ? ' aria-current="page"' : ""}>Play</a>
     <a href="${new URL("info.html#about", base)}"${document.body.classList.contains("about-page") ? ' aria-current="page"' : ""}>About</a>
-    <span aria-disabled="true">Contact</span>
+    <a href="${new URL("contact.html", base)}"${document.body.classList.contains("contact-page") ? ' aria-current="page"' : ""}>Contact</a>
   </nav>
 `;
 

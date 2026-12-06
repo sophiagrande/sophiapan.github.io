@@ -3,7 +3,7 @@ const projects = new Map([
   ["vietnam", { title: "Made in Vietnam" }],
   ["ferry", { title: "NYC Ferry" }],
   ["bai", { title: "Bai" }],
-  ["typeface", { title: "Typeface" }],
+  ["typeface", { title: "Mending Typeface" }],
   ["capcut", { title: "CapCut" }]
 ]);
 
