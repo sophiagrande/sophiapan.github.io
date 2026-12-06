@@ -763,3 +763,89 @@ img, video { display: block; max-width: 100%; }
   .play-row-track { scroll-snap-type: x proximity; }
   .play-row-track :is(img, video) { scroll-snap-align: start; }
 }
+
+.case-media-row { display: contents; }
+.vietnam-mobile-credits { display: none; }
+.play-caption .play-swipe-hint { display: none; }
+
+@media (max-width: 700px) {
+  .work-page {
+    --index-type: 16px;
+    --index-gutter: clamp(14px, 4vw, 24px);
+    --index-menu: clamp(57px, 17vw, 110px);
+    --work-header-height: 72px;
+  }
+  .work-page .site-nav {
+    flex-wrap: wrap;
+    gap: 0 clamp(9px, 3.2vw, 24px);
+    margin-top: 12px;
+  }
+  .site-nav > a, .work-nav-toggle, .case-page .case-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .case-page .case-back { margin-top: 12px; }
+  .work-page .brand { margin-top: 20px; }
+  .site-nav a, .site-header .case-back, .project-index a {
+    color: #755e5e;
+  }
+  .site-nav a:is([aria-current], :hover, :focus-visible),
+  .site-header .case-back:is(:hover, :focus-visible),
+  .project-index a:is([aria-current], :hover, :focus-visible) { color: var(--ink); }
+  .work-tools { display: none; }
+  .project-strip {
+    margin-top: 0;
+    padding-top: 12px;
+    gap: 0;
+  }
+  .project-strip .tile-caption { flex-wrap: wrap; white-space: normal; margin-bottom: 10px; }
+  .project-strip .tile-detail { opacity: 1; translate: none; }
+  .project-tile .tile-image { height: auto; aspect-ratio: var(--tile-ratio); }
+  .gallery-thumbnails button { min-width: 44px; min-height: 44px; }
+
+  .case-page { --case-caption-size: 16px; }
+  .case-page .case-strip {
+    display: grid;
+    gap: 28px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0 var(--index-gutter) 40px;
+  }
+  .case-panel { min-width: 0; }
+  .case-panel .case-art {
+    height: auto;
+    aspect-ratio: var(--panel-ratio);
+  }
+  .case-cover, .vietnam-cover, .bai-cover, .typeface-cover, .ferry-case {
+    display: flex;
+    flex-direction: column;
+  }
+  .case-strip .case-intro, .case-strip .typeface-intro, .ferry-caption { order: -1; margin: 0 0 18px; }
+  .case-strip .case-caption { padding-inline: 0; line-height: 1.45; }
+  .case-caption h1 { font-size: 19px; }
+  .case-summary, .ferry-caption { line-height: 1.45; }
+  .vietnam-mobile-credits { display: block; grid-column: 1 / -1; }
+  .vietnam-credits { display: none; }
+  .ferry-case { padding: 0 var(--index-gutter) 32px; }
+  .ferry-video { width: 100%; }
+  .case-caption.bai-edition-caption, .case-caption.bai-stories-caption { max-width: none; }
+  .case-booth .case-caption p { max-width: none; }
+  .case-photostrip .case-art { width: min(100%, 270px); margin-inline: auto; }
+  .case-media-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 8px;
+  }
+  .case-media-row .case-panel { flex: 0 0 min(83%, 480px); }
+
+  .play-content { padding-block-start: 12px; }
+  .play-caption { line-height: 1.45; }
+  .play-caption .play-swipe-hint { display: block; color: #755e5e; font-size: 14px; }
+  .crossword-clues button { min-height: 44px; }
+}
