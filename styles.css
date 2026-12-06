@@ -748,17 +748,56 @@ img, video { display: block; max-width: 100%; }
 }
 
 .play-page { --work-header-height: clamp(44px, 4.7222vw, 68px); }
-.play-project-index {
+.play-content {
+  --play-row-height: clamp(255px, 27.4306vw, 395px);
   display: grid;
-  justify-items: start;
-  gap: clamp(3px, .2778vw, 4px);
-  margin: min(.2083vw, 3px) 0 0 clamp(150px, 17.9861vw, 259px);
-  padding: 0;
-  list-style: none;
-  color: #755e5e;
-  font: var(--index-type)/1.2 "Times New Roman", serif;
+  gap: clamp(14px, 1.3889vw, 20px);
+  padding-block: clamp(35px, 6.7361vw, 97px) clamp(35px, 8.3333vw, 120px);
+  padding-inline-start: var(--index-gutter);
 }
-.play-project-index [aria-current] { color: var(--ink); }
+.play-row {
+  display: grid;
+  grid-template-columns: clamp(160px, 15.625vw, 225px) minmax(0, 1fr);
+  align-items: start;
+}
+.play-caption {
+  max-width: min(100% - 10px, 215px);
+  font: clamp(12px, 1.0417vw, 15px)/1.2 "Times New Roman", serif;
+}
+.play-caption h2, .play-caption p { margin: 0; font-size: inherit; }
+.play-caption p { margin-top: .4em; }
+.play-row-track {
+  gap: clamp(7px, .6944vw, 10px);
+  min-width: 0;
+  padding-block: 0;
+  padding-inline-end: var(--index-gutter);
+  cursor: grab;
+  scrollbar-width: none;
+}
+.play-row-track::-webkit-scrollbar { display: none; }
+.play-row-track.is-dragging { cursor: grabbing; user-select: none; }
+.play-row-track:focus-visible { outline-offset: -2px; }
+.play-row-track img {
+  flex: none;
+  height: var(--play-row-height);
+  width: calc(var(--play-row-height) * var(--play-image-width) / 395);
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
 @media (max-width: 700px) {
-  .play-project-index { margin-left: calc(var(--index-menu) + 42px); }
+  .play-content { --play-row-height: clamp(210px, 68vw, 320px); gap: 26px; }
+  .play-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .play-caption { max-width: min(100% - var(--index-gutter), 430px); font-size: 15px; }
+  .play-row-track { scroll-snap-type: x proximity; }
+  .play-row-track img { scroll-snap-align: start; }
+}
+
+@media (min-width: 701px) {
+  .play-row-track[aria-labelledby="play-elegantees"] { --row-prefix-width: 592; }
+  .play-row-track[aria-labelledby="play-social"] { --row-prefix-width: 848.76; }
+  .play-row-track[aria-labelledby="play-elegantees"]::after,
+  .play-row-track[aria-labelledby="play-social"]::after {
+    content: "";
+    flex: 0 0 max(0px, calc(100% - var(--play-row-height) * var(--row-prefix-width) / 395));
+  }
 }

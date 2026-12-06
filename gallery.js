@@ -1,6 +1,4 @@
-(() => {
-  const gallery = document.querySelector(".work-gallery");
-  if (!gallery) return;
+document.querySelectorAll(".work-gallery").forEach(gallery => {
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = matchMedia("(max-width: 700px)");
@@ -158,6 +156,7 @@
 
   gallery.addEventListener("wheel", event => {
     if (event.ctrlKey || event.shiftKey) return;
+    if (gallery.classList.contains("play-row-track") && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? gallery.clientWidth : 1;
     const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit;
     if (!delta) return;
@@ -337,4 +336,4 @@
       startMotion();
     });
   }
-})();
+});
