@@ -162,7 +162,7 @@ img, video { display: block; max-width: 100%; }
   opacity: 1;
   translate: none;
 }
-.project-strip:has(.project-tile:focus-visible) .project-tile:not(:focus-visible) {
+.project-strip:has(.project-tile:focus-visible) .project-tile:not(:focus-visible) > :is(.tile-caption, .tile-image) {
   opacity: .25;
 }
 .tile-image {
@@ -302,7 +302,7 @@ img, video { display: block; max-width: 100%; }
   .project-tile .tile-image {
     transition: height 360ms cubic-bezier(.22, .75, .25, 1), opacity 260ms ease-out;
   }
-  .project-tile { transition: opacity 260ms ease-out; }
+  .project-tile .tile-caption { transition: opacity 260ms ease-out; }
   .tile-detail { transition: opacity 260ms ease-out, translate 260ms ease-out; }
   .project-index a,
   .strip-controls button,
@@ -314,10 +314,10 @@ img, video { display: block; max-width: 100%; }
   ::view-transition-new(root) { animation-duration: 260ms; }
 }
 @media (hover: hover) {
-  .project-strip:not(.is-dragging):has(.project-tile:hover) .project-tile:not(:hover) {
+  .project-strip:not(.is-dragging):has(.project-tile:hover) .project-tile:not(:hover) > :is(.tile-caption, .tile-image) {
     opacity: .25;
   }
-  .project-strip:not(.is-dragging) .project-tile:hover {
+  .project-strip:not(.is-dragging) .project-tile:hover > :is(.tile-caption, .tile-image) {
     opacity: 1;
   }
   .project-strip:not(.is-dragging) .project-tile:hover .tile-detail {
