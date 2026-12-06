@@ -749,6 +749,7 @@ img, video { display: block; max-width: 100%; }
   -webkit-user-drag: none;
 }
 .play-row-track[aria-labelledby="play-social"] img { object-fit: contain; }
+.play-social-rounded { border-radius: 4.6% / 3.3%; }
 .play-reel { border-radius: 10px; }
 
 @media (max-width: 700px) {
