@@ -229,7 +229,7 @@ img, video { display: block; max-width: 100%; }
 }
 .case-cover { --panel-ratio: 1.59575; }
 .case-social { --panel-ratio: 1.55224; }
-.case-reel { --panel-ratio: 1.00372; }
+.case-reel { --panel-ratio: 375 / 537; }
 .case-booth { --panel-ratio: .96224; }
 .case-studio { --panel-ratio: .94030; }
 .case-photostrip { --panel-ratio: .5625; }
@@ -294,8 +294,22 @@ img, video { display: block; max-width: 100%; }
 .social-photo .work-notification > div { max-width: 47cqw; }
 .social-photo .notification-time { font-size: 2.79cqw; }
 .social-photo .work-tagline { z-index: 1; right: 4%; bottom: 3.5%; font-size: 3.37cqw; }
-.case-reel .case-art { background: #fcd547; }
-.case-reel-caption { margin-top: min(2.9861vw, 43px); }
+.case-reel .case-art {
+  display: grid;
+  place-items: center;
+  background: #fcd547;
+}
+.case-reel video {
+  width: 70.667%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 5.333cqw;
+  object-fit: contain;
+}
+.case-reel video:is(:fullscreen, :-webkit-full-screen) {
+  border-radius: 0;
+  background: #000;
+}
 .case-booth .case-art img, .case-studio .case-art img {
   position: absolute;
   height: 100%;
