@@ -482,6 +482,7 @@ img, video { display: block; max-width: 100%; }
 .about-page { --work-header-height: clamp(44px, 4.7222vw, 68px); }
 .about-scene {
   position: relative;
+  isolation: isolate;
   scroll-margin-top: var(--work-header-height);
   width: min(100%, 1440px);
   margin-inline: auto;
@@ -500,6 +501,7 @@ img, video { display: block; max-width: 100%; }
 .about-typewriter img { width: 100%; height: auto; }
 .crossword {
   position: absolute;
+  mix-blend-mode: color-burn;
   z-index: 2;
   left: 38.75%;
   top: calc(82 * 100cqw / 1440);
@@ -528,14 +530,19 @@ img, video { display: block; max-width: 100%; }
   place-items: center;
   width: calc(20.445 * var(--cell-unit));
   height: calc(20.445 * var(--cell-unit));
-  border: 0 solid #86483f;
-  border-top-width: 1px;
-  border-left-width: 1px;
   color: var(--ink);
   font: 600 calc(17.3 * var(--cell-unit))/1 "Darker Grotesque", var(--mono);
 }
-.crossword-cell.right-edge { border-right-width: 1px; }
-.crossword-cell.bottom-edge { border-bottom-width: 1px; }
+.crossword-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid var(--ink);
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.crossword-cell.right-edge::after { border-right-width: 1px; }
+.crossword-cell.bottom-edge::after { border-bottom-width: 1px; }
 .crossword-cell.is-revealing { background: #f8c9c5; }
 .crossword-marker {
   position: absolute;
