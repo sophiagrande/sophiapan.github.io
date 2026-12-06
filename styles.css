@@ -642,7 +642,7 @@ img, video { display: block; max-width: 100%; }
 .typeface-specimen { --panel-ratio: 1.54185; }
 .typeface-tags { --panel-ratio: 1.06910; }
 .typeface-satin { --panel-ratio: .69274; }
-.typeface-box { --panel-ratio: 1.35590; }
+.typeface-album { --panel-ratio: 757.73 / 535; }
 .typeface-strip .case-art > img,
 .typeface-film video {
   width: 100%;
@@ -654,7 +654,7 @@ img, video { display: block; max-width: 100%; }
   .typeface-specimen .case-art,
   .typeface-tags .case-art,
   .typeface-satin .case-art,
-  .typeface-box .case-art {
+  .typeface-album .case-art {
     --typeface-panel-offset: calc(var(--case-image-height) * 2 / 537);
     margin-top: var(--typeface-panel-offset);
     height: calc(var(--case-image-height) - var(--typeface-panel-offset));
