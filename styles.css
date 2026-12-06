@@ -751,6 +751,11 @@ img, video { display: block; max-width: 100%; }
 .play-row-track[aria-labelledby="play-social"] img { object-fit: contain; }
 .play-social-rounded { border-radius: 4.6% / 3.3%; }
 .play-reel { border-radius: 10px; }
+.play-row-track video:is(:fullscreen, :-webkit-full-screen) {
+  object-fit: contain;
+  background: #000;
+  border-radius: 0;
+}
 
 @media (max-width: 700px) {
   .play-content { --play-row-height: clamp(210px, 68vw, 320px); gap: 26px; }
