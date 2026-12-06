@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project — Sophia Pan</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="project.js"></script>
+  <script defer src="../site.js"></script>
+  <script defer src="../gallery.js"></script>
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <main class="project">
+    <article id="case-study">
+      <h1>Selected work</h1>
+      <p><a href="../">Explore the portfolio</a></p>
+    </article>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+  <template id="project-template">
+    <div class="project-media"></div>
+    <div class="project-intro">
+      <h1></h1>
+      <div class="project-credits"></div>
+      <p></p>
+    </div>
+    <div class="project-content"></div>
+  </template>
+  <template id="bumble-template">
+    <div class="work-gallery case-strip compact-captions" role="region" aria-label="Bumble campaign gallery" tabindex="0">
+      <section class="case-panel case-cover" data-label="Bumble campaign cover">
+        <div class="case-art work-bumble">
+          <img class="work-image" src="../assets/bumble/hero.png" alt="A bouquet between two people">
+          <div class="work-notification">
+            <img src="../assets/bumble/icon.png" alt="">
+            <div><strong>Bumble</strong><br>You make my heart bloom like tiny spring buds…</div>
+            <span class="notification-time">now</span>
+          </div>
+          <span class="work-tagline">every <em>bzzz</em> could be the one.</span>
+        </div>
+        <div class="case-caption case-intro">
+          <h1>Bumble</h1>
+          <div><strong>Integrated</strong><p>Love at First Bzzz</p></div>
+          <p class="case-summary">Every connection has the potential to become something extraordinary, even when it starts with something ordinary. Like a cheesy pick-up line.</p>
+        </div>
+      </section>
+      <section class="case-panel case-social" data-label="Instagram static posts">
+        <div class="case-art social-art">
+          <figure class="social-post">
+            <div class="social-chrome social-header"><img src="../assets/bumble/social-header.png" alt=""></div>
+            <div class="social-photo">
+              <img class="social-image" src="../assets/bumble/social-one.png" alt="Two people making a heart with their hands in the mountains">
+              <div class="work-notification">
+                <img src="../assets/bumble/icon.png" alt="">
+                <div><strong>Bumble</strong><br>I’d love to know what you do besides taking my breath away…</div>
+                <span class="notification-time">now</span>
+              </div>
+              <span class="work-tagline">every <em>bzzz</em> could be the one.</span>
+            </div>
+            <div class="social-chrome social-footer"><img src="../assets/bumble/social-footer.png" alt=""></div>
+          </figure>
+          <figure class="social-post">
+            <div class="social-chrome social-header"><img src="../assets/bumble/social-header.png" alt=""></div>
+            <div class="social-photo">
+              <img class="social-image" src="../assets/bumble/social-two.png" alt="Two people lying together in the grass">
+              <div class="work-notification">
+                <img src="../assets/bumble/icon.png" alt="">
+                <div><strong>Bumble</strong><br>Looks like I’ll be falling for you… so might as well skip the small talk 😳</div>
+                <span class="notification-time">now</span>
+              </div>
+              <span class="work-tagline">every <em>bzzz</em> could be the one.</span>
+            </div>
+            <div class="social-chrome social-footer"><img src="../assets/bumble/social-footer.png" alt=""></div>
+          </figure>
+        </div>
+        <div class="case-caption"><h2>Social (Instagram)</h2></div>
+      </section>
+      <figure class="case-panel case-reel" data-label="Instagram reel">
+        <div class="case-art" aria-hidden="true"></div>
+        <figcaption class="case-caption case-reel-caption">Instagram reel</figcaption>
+      </figure>
+      <figure class="case-panel case-booth" data-label="Matching Booth at Coachella">
+        <div class="case-art">
+          <img src="../assets/bumble/booth-coachella.png" alt="The Bumble Matching Booth at Coachella" loading="lazy">
+        </div>
+        <figcaption class="case-caption">
+          <strong>The Matching Booth at Coachella</strong>
+          <p>A photobooth that matches the participant with another one. Meet your match.</p>
+        </figcaption>
+      </figure>
+      <figure class="case-panel case-studio" data-label="Matching Booth studio photo">
+        <div class="case-art">
+          <img src="../assets/bumble/booth-studio.png" alt="Studio photograph of the front of the Bumble Matching Booth" loading="lazy">
+        </div>
+      </figure>
+      <figure class="case-panel case-photostrip" data-label="Photostrip video">
+        <div class="case-art">
+          <video controls playsinline loop preload="metadata" width="1080" height="1920" aria-label="Bumble Matching Booth photostrip">
+            <source src="../assets/bumble/photostrip.mp4" type="video/mp4">
+            <a href="../assets/bumble/photostrip.mp4">Download the Bumble photostrip video</a>
+          </video>
+        </div>
+      </figure>
+    </div>
+    <div class="gallery-thumbnails case-thumbnails" data-gallery-thumbnails role="group" aria-label="Bumble gallery thumbnails"></div>
+  </template>
+  <template id="ferry-template">
+    <section class="ferry-case">
+      <video class="ferry-video" width="1920" height="1080" controls playsinline preload="metadata" poster="../assets/ferry/commute-poster.jpg" aria-label="Experience Your Commute, NYC Ferry commercial">
+        <source src="../assets/ferry/experience-your-commute.mp4" type="video/mp4">
+        <a href="../assets/ferry/experience-your-commute.mp4">Download the NYC Ferry commercial</a>
+      </video>
+      <div class="case-caption ferry-caption">
+        <h1>NYC Ferry</h1>
+        <div><strong>TV Commercial</strong><p>Experience Your Commute</p></div>
+        <p class="case-summary">Reframing a routine NYC Ferry ride as an unforgettable sensory escape.</p>
+        <div><strong>Credits</strong><p>Kinshasa Wilson<br>Ranjani Svra</p></div>
+      </div>
+    </section>
+  </template>
+  <template id="bai-template">
+    <div class="work-gallery case-strip compact-captions bai-strip" role="region" aria-label="Bai campaign gallery" tabindex="0">
+      <section class="case-panel bai-cover" data-label="Say Bai to dry">
+        <div class="case-art"><img src="../assets/work/bai.png" alt="Bai watermelon billboard reading Say Bai to dry"></div>
+        <div class="case-caption case-intro">
+          <h1>Bai</h1>
+          <div><strong>Integrated</strong><p>GoodBai</p></div>
+          <p class="case-summary">Using the brand’s name as a playful farewell makes a few humorous statements.</p>
+        </div>
+      </section>
+      <figure class="case-panel bai-billboard-junk" data-label="Say Bai to junk">
+        <div class="case-art"><img src="../assets/bai/billboard-junk.png" alt="Bai billboard reading Say Bai to junk" loading="lazy"></div>
+      </figure>
+      <figure class="case-panel bai-billboard-goodbai" data-label="Campaign billboard">
+        <div class="case-art"><img src="../assets/bai/billboard-goodbai.png" alt="GoodBai campaign billboard" loading="lazy"></div>
+      </figure>
+      <section class="case-panel bai-social" data-label="Social campaign">
+        <div class="case-art bai-social-art">
+          <article class="bai-reel">
+            <img class="bai-reel-progress" src="../assets/bai/reel-progress.svg" alt="">
+            <div class="bai-reel-profile"><img src="../assets/bai/avatar.png" alt=""><span>drinkbai</span></div>
+            <p class="bai-reel-heading">NEW YEAR. NEW ENERGY.</p>
+            <div class="bai-bottle bai-bottle-mango">
+              <img class="bai-bottle-photo" src="../assets/bai/mango.png" alt="">
+              <img class="bai-bottle-mark" src="../assets/bai/bai-mark.png" alt="">
+              <span class="bai-bottle-note">to: drama</span>
+              <img class="bai-bottle-label" src="../assets/bai/mango-label.png" alt="">
+            </div>
+            <p class="bai-reel-prompt">what are you saying BAI to?</p>
+            <p class="bai-reel-hashtag">#saybai</p>
+          </article>
+          <article class="bai-post">
+            <div class="bai-post-header"><img src="../assets/bai/social-header.png" alt=""></div>
+            <div class="bai-post-content bai-statement">
+              <p class="bai-statement-heading">AN OFFICIAL STATEMENT</p>
+              <div class="bai-statement-message">
+                <strong>dear flop era,</strong>
+                <p>after much consideration, we've decided that we won’t be moving forward together in 2027.</p>
+                <p>we wish you the best. just not with us.</p>
+              </div>
+              <img src="../assets/bai/bai-mark.png" alt="Bai">
+              <span class="bai-statement-period">.</span>
+              <p class="bai-statement-edition">NEW YEAR’S EDITION</p>
+            </div>
+            <div class="social-chrome social-footer"><img src="../assets/bumble/social-footer.png" alt=""></div>
+          </article>
+          <article class="bai-post">
+            <div class="bai-post-header"><img src="../assets/bai/social-header.png" alt=""></div>
+            <div class="bai-post-content bai-watermelon">
+              <div class="bai-bottle">
+                <img class="bai-bottle-photo" src="../assets/bai/watermelon.png" alt="Watermelon Bai bottle">
+                <img class="bai-bottle-mark" src="../assets/bai/bai-mark.png" alt="">
+                <span class="bai-bottle-note">to: my flop era</span>
+                <img class="bai-bottle-label" src="../assets/bai/watermelon-label.png" alt="">
+              </div>
+              <p>moving on never tasted so good.</p>
+            </div>
+            <div class="social-chrome social-footer"><img src="../assets/bumble/social-footer.png" alt=""></div>
+          </article>
+        </div>
+        <div class="case-caption bai-social-caption">
+          <div><h2>Social</h2><p>Users can join the conversation by sharing what they're saying Bai to in the new year. Popular answers get featured on limited edition bottles.</p></div>
+          <p>The static posts draw inspiration from celebrity breakup announcements on social media. Bai encourages consumers to publicly part ways with the things they no longer want in their lives.</p>
+        </div>
+      </section>
+      <figure class="case-panel bai-toast" data-label="New Year’s Edition Bai Toast">
+        <div class="case-art"><img src="../assets/bai/new-years-toast.png" alt="New Year’s Edition Bai Toast poster" loading="lazy"></div>
+      </figure>
+      <figure class="case-panel bai-blueberry" data-label="Blueberry Bai">
+        <div class="case-art"><img src="../assets/bai/blueberry.png" alt="Blueberry Bai campaign artwork" loading="lazy"></div>
+      </figure>
+    </div>
+    <div class="gallery-thumbnails case-thumbnails" data-gallery-thumbnails role="group" aria-label="Bai gallery thumbnails"></div>
+  </template>
+</body>
+</html>
