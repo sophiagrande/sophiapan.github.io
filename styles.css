@@ -100,7 +100,6 @@ img, video { display: block; max-width: 100%; }
 }
 .work-image { width: 100%; height: 100%; object-fit: cover; }
 .work-bumble .work-image { position: absolute; top: -4.43%; height: 119.67%; }
-.work-vietnam .work-image { position: absolute; top: -4.29%; height: 104.34%; }
 .work-notification {
   position: absolute;
   inset: 29.77% auto auto 25.38%;
@@ -457,7 +456,7 @@ img, video { display: block; max-width: 100%; }
   .bai-stories-caption { margin-left: 0; }
 }
 
-.vietnam-cover { --panel-ratio: 1.60223; }
+.vietnam-cover { --panel-ratio: 943 / 537; }
 .vietnam-poster { --panel-ratio: 2.40661; }
 .vietnam-social { --panel-ratio: 2.21375; }
 .vietnam-suitcase { --panel-ratio: .80669; }
@@ -465,17 +464,17 @@ img, video { display: block; max-width: 100%; }
 .vietnam-stories { --panel-ratio: 1.73048; }
 .vietnam-zine { --panel-ratio: 1.131; }
 .vietnam-spread { --panel-ratio: 1.50185; }
-.vietnam-strip .case-art > img:not(.work-image),
+.vietnam-strip .case-art > img,
 .vietnam-zine video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.vietnam-credits { margin-left: 19.93%; }
+.vietnam-credits { margin-left: 13.67%; }
 .vietnam-suitcase .case-caption p,
 .vietnam-zine .case-caption p { max-width: 247px; }
 @media (max-width: 700px) {
-  .vietnam-strip .case-art > img:not(.work-image),
+  .vietnam-strip .case-art > img,
   .vietnam-zine video { object-fit: contain; }
   .vietnam-credits { margin-left: 0; }
 }
