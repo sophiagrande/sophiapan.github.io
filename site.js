@@ -3,6 +3,8 @@ const base = new URL(".", document.currentScript.src);
 
 const casePage = document.body.classList.contains("case-page");
 const work = base;
+const section = document.body.classList;
+const currentSection = ["play", "about", "contact"].find(name => section.contains(`${name}-page`)) ?? "work";
 const headerHome = casePage
   ? `<a class="case-back" href="${work.href}">Back</a>`
   : `<a class="brand" href="${base.href}"><img src="${new URL("assets/work/monogram.png", base)}" alt="Sophia Pan"></a>`;
@@ -10,10 +12,10 @@ const headerHome = casePage
 header.innerHTML = `
   ${headerHome}
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="${work.href}"${document.body.classList.contains("work-index-page") ? ' aria-current="page"' : ""}>Work</a>
-    <a href="${new URL("play.html", base)}"${document.body.classList.contains("play-page") ? ' aria-current="page"' : ""}>Play</a>
-    <a href="${new URL("info.html#about", base)}"${document.body.classList.contains("about-page") ? ' aria-current="page"' : ""}>About</a>
-    <a href="${new URL("contact.html", base)}"${document.body.classList.contains("contact-page") ? ' aria-current="page"' : ""}>Contact</a>
+    <a href="${work.href}"${currentSection === "work" ? ' aria-current="page"' : ""}>Work</a>
+    <a href="${new URL("play.html", base)}"${currentSection === "play" ? ' aria-current="page"' : ""}>Play</a>
+    <a href="${new URL("info.html#about", base)}"${currentSection === "about" ? ' aria-current="page"' : ""}>About</a>
+    <a href="${new URL("contact.html", base)}"${currentSection === "contact" ? ' aria-current="page"' : ""}>Contact</a>
   </nav>
 `;
 
