@@ -736,6 +736,16 @@ img, video { display: block; max-width: 100%; }
   object-fit: cover;
 }
 .typeface-film video { background: #fff; }
+@media (min-width: 701px) {
+  .typeface-specimen .case-art,
+  .typeface-tags .case-art,
+  .typeface-satin .case-art,
+  .typeface-box .case-art {
+    --typeface-panel-offset: calc(var(--case-image-height) * 2 / 537);
+    margin-top: var(--typeface-panel-offset);
+    height: calc(var(--case-image-height) - var(--typeface-panel-offset));
+  }
+}
 .typeface-intro {
   display: grid;
   grid-template-columns: 29.77% minmax(0, 30.87%);
