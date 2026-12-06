@@ -14,7 +14,7 @@ header.innerHTML = `
   <nav class="site-nav" aria-label="Main navigation">
     <a href="${work.href}"${currentSection === "work" ? ' aria-current="page"' : ""}>Work</a>
     <a href="${new URL("play.html", base)}"${currentSection === "play" ? ' aria-current="page"' : ""}>Play</a>
-    <a href="${new URL("info.html#about", base)}"${currentSection === "about" ? ' aria-current="page"' : ""}>About</a>
+    <a href="${new URL("info.html?v=shared-nav", base)}"${currentSection === "about" ? ' aria-current="page"' : ""}>About</a>
     <a href="${new URL("contact.html", base)}"${currentSection === "contact" ? ' aria-current="page"' : ""}>Contact</a>
   </nav>
 `;
