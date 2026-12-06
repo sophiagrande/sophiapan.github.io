@@ -3,22 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About &amp; Contact — Sophia Pan</title>
+  <title>About — Sophia Pan</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
+  <script defer src="about.js"></script>
 </head>
-<body>
+<body class="work-page about-page">
   <header class="site-header" data-site-header></header>
-  <main class="project">
-    <section id="about">
-      <h1>Get to know me :D</h1>
-      <p>Sophia Pan · Creative advertising and graphic design</p>
-    </section>
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Contact details coming soon.</p>
+  <main>
+    <section id="about" class="about-scene" aria-labelledby="about-title">
+      <h1 id="about-title" class="visually-hidden">About Sophia Pan</h1>
+      <p id="crossword-instructions" class="visually-hidden">Focus or hover over a word or clue to preview it. Press Enter or tap to keep the reveal open. Press Escape to close it.</p>
+      <div class="about-typewriter">
+        <img src="assets/about/typewriter.png" alt="Pink vintage typewriter with a Sophia Pan nameplate">
+      </div>
+      <div class="crossword" role="group" aria-label="About me crossword" aria-describedby="crossword-instructions">
+        <p class="crossword-note" aria-hidden="true"><span>Hover over<br>anything!</span><span>Tap<br>anything!</span></p>
+      </div>
+      <section class="crossword-clues" aria-label="Crossword clues">
+        <h2>Down</h2>
+        <ol>
+          <li><button type="button" data-word="virgo" aria-pressed="false">My zodiac sign</button></li>
+          <li><button type="button" data-word="carrot-cake" aria-pressed="false">If I were a dessert, I’d be a</button></li>
+          <li><button type="button" data-word="wong-kar-wai" aria-pressed="false">My favourite film director</button></li>
+        </ol>
+        <h2>Across</h2>
+        <ol start="4">
+          <li><button type="button" data-word="travel" aria-pressed="false">My most expensive hobby</button></li>
+          <li><button type="button" data-word="montreal" aria-pressed="false">I was born in</button></li>
+          <li><button type="button" data-word="liu-wen" aria-pressed="false">My mother from another life</button></li>
+          <li><button type="button" data-word="moviestarplanet" aria-pressed="false">Growing up, I loved playing</button></li>
+        </ol>
+      </section>
+      <div class="about-reveals" aria-hidden="true">
+        <img class="about-photo virgo-photo" data-reveal="virgo" src="assets/about/virgo.png" alt="">
+        <img class="about-photo carrot-photo" data-reveal="carrot-cake" src="assets/about/carrot-cake.png" alt="">
+        <img class="about-photo carrot-slice" data-reveal="carrot-cake" src="assets/about/carrot-cake-slice.png" alt="">
+        <img class="about-photo wong-poster" data-reveal="wong-kar-wai" src="assets/about/wong-in-the-mood-for-love.png" alt="">
+        <img class="about-photo wong-film" data-reveal="wong-kar-wai" src="assets/about/wong-chungking-express.png" alt="">
+        <img class="about-photo liu-cover" data-reveal="liu-wen" src="assets/about/liu-wen-vogue.png" alt="">
+        <img class="about-photo liu-portrait" data-reveal="liu-wen" src="assets/about/liu-wen-portrait.png" alt="">
+        <img class="about-photo game-photo" data-reveal="moviestarplanet" src="assets/about/moviestarplanet.png" alt="">
+        <img class="about-photo travel-tower" data-reveal="travel" src="assets/about/travel-tower.png" alt="">
+        <img class="about-photo travel-fountain" data-reveal="travel" src="assets/about/travel-fountain.png" alt="">
+        <img class="about-photo montreal-park" data-reveal="montreal" src="assets/about/montreal-park.png" alt="">
+        <img class="about-photo montreal-lake" data-reveal="montreal" src="assets/about/montreal-lake.png" alt="">
+      </div>
+      <p class="visually-hidden" id="crossword-status" role="status" aria-atomic="true"></p>
     </section>
   </main>
-  <footer class="site-footer" data-site-footer></footer>
 </body>
 </html>

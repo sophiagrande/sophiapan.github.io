@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono&family=Encode+Sans+Expanded:wght@600&family=Figtree:ital,wght@0,600;1,600&family=Miss+Fajardose&family=Urbanist:wght@500;600;700&family=Work+Sans:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono&family=Darker+Grotesque:wght@600&family=Encode+Sans+Expanded:wght@600&family=Figtree:ital,wght@0,600;1,600&family=Miss+Fajardose&family=Urbanist:wght@500;600;700&family=Work+Sans:wght@400;500&display=swap');
 
 :root {
   --paper: #fff;
@@ -527,7 +527,7 @@ a.book:focus-visible { outline: max(2px, .2cqw) solid var(--ink); outline-offset
 }
 .bai-reel, .bai-post {
   position: relative;
-  height: 42.393cqw;
+  height: calc(var(--case-image-height) * .83582);
   overflow: hidden;
   border-radius: 1.23cqw;
   margin: 0;
@@ -538,7 +538,7 @@ a.book:focus-visible { outline: max(2px, .2cqw) solid var(--ink); outline-offset
   font-family: "Work Sans", Arial, sans-serif;
   text-align: center;
 }
-.bai-reel-progress { position: absolute; top: 2.75%; left: 8%; }
+.bai-reel-progress { position: absolute; top: 2.75%; left: 8%; width: 84%; }
 .bai-reel-profile {
   position: absolute;
   top: 4.1%;
@@ -567,7 +567,14 @@ a.book:focus-visible { outline: max(2px, .2cqw) solid var(--ink); outline-offset
 }
 .bai-post { background: white; }
 .bai-post-header { height: 9.54%; position: relative; overflow: hidden; }
-.bai-post-header img { position: absolute; top: -12.55%; width: 100.08%; height: 1492%; max-width: none; }
+.bai-post-header img {
+  position: absolute;
+  top: -248.2%;
+  left: -.04%;
+  width: 100.08%;
+  height: 1492.8%;
+  max-width: none;
+}
 .bai-post-content { position: relative; height: 82.2%; overflow: hidden; text-align: center; }
 .bai-statement { background: #f7fbfc; color: #333; font: 600 4.066cqw/1.3 Urbanist, Arial, sans-serif; }
 .bai-statement-heading, .bai-statement-edition { position: absolute; inset-inline: 0; margin: 0; font: 3.4cqw/1.08 "Work Sans", Arial, sans-serif; }
@@ -575,9 +582,10 @@ a.book:focus-visible { outline: max(2px, .2cqw) solid var(--ink); outline-offset
 .bai-statement-edition { bottom: 6.6%; color: #000; }
 .bai-statement-message { position: absolute; top: 34.45%; inset-inline: 16.965%; }
 .bai-statement-message p { margin: 3.5cqw 0 4cqw; }
+.bai-statement-message p:last-child { margin-inline: -5%; white-space: nowrap; }
 .bai-statement > img { position: absolute; width: 20.7%; top: 77.5%; left: 39.65%; }
-.bai-statement-period { position: absolute; top: 81%; left: 61%; font-size: 12.5cqw; font-weight: 700; color: black; }
-.bai-watermelon { background: radial-gradient(ellipse at center, #f86a85, #f890a4 62%, #f8b6c2); }
+.bai-statement-period { position: absolute; right: 36.5%; bottom: 11.3%; font-size: 12.5cqw; line-height: 1; font-weight: 700; color: black; }
+.bai-watermelon { background: radial-gradient(ellipse at center, #f8b6c2, #f890a4 55%, #f86a85); }
 .bai-watermelon > p { position: absolute; inset-inline: 0; bottom: 7%; margin: 0; color: white; font: 500 3.4cqw/1 Urbanist, Arial, sans-serif; }
 .bai-bottle { position: absolute; width: 45%; height: 74%; top: 10.36%; left: 27.5%; }
 .bai-bottle-mango { width: 57.2%; height: 66.26%; top: 21.1%; left: 21.5%; }
@@ -602,4 +610,227 @@ a.book:focus-visible { outline: max(2px, .2cqw) solid var(--ink); outline-offset
   .ferry-caption .case-summary { max-width: none; }
   .bai-cover .case-intro { grid-template-columns: 1fr 2fr; }
   .bai-social-caption { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+
+.vietnam-cover { --panel-ratio: 1.60223; }
+.vietnam-poster { --panel-ratio: 2.40661; }
+.vietnam-social { --panel-ratio: 2.21375; }
+.vietnam-suitcase { --panel-ratio: .80669; }
+.vietnam-suitcase-interior { --panel-ratio: .80378; }
+.vietnam-stories { --panel-ratio: 1.73048; }
+.vietnam-zine { --panel-ratio: .86347; }
+.vietnam-spread { --panel-ratio: 1.50185; }
+.vietnam-strip .case-art > img:not(.work-image),
+.vietnam-zine video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vietnam-credits { margin-left: 19.93%; }
+.vietnam-suitcase .case-caption p,
+.vietnam-zine .case-caption p { max-width: 247px; }
+@media (max-width: 700px) {
+  .vietnam-strip .case-art > img:not(.work-image),
+  .vietnam-zine video { object-fit: contain; }
+  .vietnam-credits { margin-left: 0; }
+}
+
+.about-page { --work-header-height: clamp(44px, 4.7222vw, 68px); }
+.about-page .site-nav > *, .site-nav [aria-disabled] { color: #755e5e; }
+.about-page .site-nav a:hover,
+.about-page .site-nav a:focus-visible,
+.about-page .site-nav a[aria-current] { color: var(--ink); }
+.about-scene {
+  position: relative;
+  scroll-margin-top: var(--work-header-height);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  aspect-ratio: 1440 / 665;
+  overflow: clip;
+  container-type: inline-size;
+}
+.about-typewriter {
+  position: absolute;
+  left: 31.3194%;
+  top: 4.375cqw;
+  width: 37.2917%;
+  aspect-ratio: 537 / 745;
+  overflow: hidden;
+}
+.about-typewriter img { position: absolute; inset: -18.79% 0 0; width: 100%; height: 118.79%; }
+.crossword {
+  position: absolute;
+  z-index: 2;
+  left: 38.75%;
+  top: calc(82 * 100cqw / 1440);
+  width: 22.4722%;
+  aspect-ratio: 324 / 406;
+  container-type: inline-size;
+}
+.crossword-word, .crossword-cell {
+  --cell-unit: calc(100cqw / 324);
+  position: absolute;
+  left: calc(var(--x) * var(--cell-unit));
+  top: calc(var(--y) * var(--cell-unit));
+}
+.crossword-word {
+  width: calc(var(--columns) * 20.445 * var(--cell-unit));
+  height: calc(var(--rows) * 20.445 * var(--cell-unit));
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #811f19;
+  cursor: pointer;
+}
+.crossword-artwork { position: absolute; inset: 0; pointer-events: none; }
+.crossword-cell {
+  display: grid;
+  place-items: center;
+  width: calc(20.445 * var(--cell-unit));
+  height: calc(20.445 * var(--cell-unit));
+  border: 0 solid #86483f;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  color: #7e241d;
+  font: 600 calc(17.3 * var(--cell-unit))/1 "Darker Grotesque", var(--mono);
+}
+.crossword-cell.right-edge { border-right-width: 1px; }
+.crossword-cell.bottom-edge { border-bottom-width: 1px; }
+.crossword-cell.is-revealing { background: #f8c9c5; }
+.crossword-marker {
+  position: absolute;
+  left: calc(var(--marker-x) * var(--cell-unit));
+  top: calc(var(--marker-y) * var(--cell-unit));
+  width: calc(25.704 * var(--cell-unit));
+  height: calc(26.003 * var(--cell-unit));
+  display: grid;
+  place-items: center;
+  background: url("assets/about/number.svg") center / contain no-repeat;
+  font: 400 calc(14.944 * var(--cell-unit))/1 var(--mono);
+}
+.crossword-word.is-revealing { z-index: 1; }
+.crossword-word:focus-visible,
+.crossword-clues button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.crossword-clues {
+  position: absolute;
+  z-index: 3;
+  left: 65.9722%;
+  top: calc(256 * 100cqw / 1440);
+  font: clamp(12px, 1.1111cqw, 16px)/1.05 "Times New Roman", serif;
+}
+.crossword-clues h2 { font-size: inherit; margin: 0 0 .45em; }
+.crossword-clues ol { margin: 0 0 .65em; padding-left: 1.35em; }
+.crossword-clues button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.crossword-clues button.is-revealing { text-decoration: underline; text-underline-offset: 2px; }
+.about-reveals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.about-photo {
+  position: absolute;
+  left: calc(var(--photo-x) * 100cqw / 1440);
+  top: calc(var(--photo-y) * 100cqw / 1440);
+  width: calc(var(--photo-width) * 100cqw / 1440);
+  height: calc(var(--photo-height) * 100cqw / 1440);
+  border: clamp(2px, .278cqw, 4px) solid #f8a7ad;
+  object-fit: cover;
+  rotate: var(--photo-angle);
+}
+.virgo-photo { --photo-x: 342.14; --photo-y: 25.99; --photo-width: 198.358; --photo-height: 202.779; --photo-angle: 3.58deg; }
+.carrot-photo { --photo-x: 892.89; --photo-y: 73.63; --photo-width: 156.129; --photo-height: 170.752; --photo-angle: -1.97deg; --mobile-x: -48px; object-position: bottom; }
+.carrot-slice { --photo-x: 1038.65; --photo-y: 94.86; --photo-width: 110.812; --photo-height: 140.608; --photo-angle: 6.55deg; --mobile-x: 48px; object-position: bottom; }
+.travel-tower { --photo-x: 403.95; --photo-y: 107.78; --photo-width: 147.183; --photo-height: 196.244; --photo-angle: 2.89deg; --mobile-x: 48px; }
+.travel-fountain { --photo-x: 299.51; --photo-y: 197.25; --photo-width: 126.284; --photo-height: 168.378; --photo-angle: -3.85deg; --mobile-x: -48px; }
+.montreal-park { --photo-x: 1094.64; --photo-y: 51.05; --photo-width: 137.023; --photo-height: 182.698; --photo-angle: 10.6deg; --mobile-x: 48px; }
+.montreal-lake { --photo-x: 936; --photo-y: 86.20; --photo-width: 160; --photo-height: 113; --photo-angle: -3.01deg; --mobile-x: -48px; object-position: center 65%; }
+.wong-poster { --photo-x: 226.97; --photo-y: 236.16; --photo-width: 159.325; --photo-height: 238.941; --photo-angle: -3.92deg; --mobile-x: -48px; }
+.wong-film { --photo-x: 383.86; --photo-y: 257.95; --photo-width: 164.808; --photo-height: 233.098; --photo-angle: 4.72deg; --mobile-x: 48px; }
+.liu-cover { --photo-x: 1030.39; --photo-y: 14.94; --photo-width: 166; --photo-height: 214; --photo-angle: -3.56deg; --mobile-x: 48px; }
+.liu-portrait { --photo-x: 903.82; --photo-y: 54.71; --photo-width: 137.187; --photo-height: 134.511; --photo-angle: 10.19deg; --mobile-x: -48px; }
+.game-photo { --photo-x: 296.12; --photo-y: 303.16; --photo-width: 238.749; --photo-height: 179.062; --photo-angle: 5.57deg; }
+.about-reveals [data-reveal] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(.95);
+  transition: opacity 220ms ease-out, transform 360ms cubic-bezier(.2, .9, .3, 1.2), visibility 360ms;
+}
+.about-reveals .is-revealing { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 760px) {
+  .about-scene {
+    --mobile-art-width: min(390px, calc(100vw - 30px));
+    aspect-ratio: auto;
+    padding: calc(var(--mobile-art-width) * 745 / 537) var(--index-gutter) 0;
+    overflow: visible;
+  }
+  .about-typewriter {
+    top: 0;
+    left: 50%;
+    translate: -50%;
+    width: var(--mobile-art-width);
+    height: calc(var(--mobile-art-width) * 745 / 537);
+  }
+  .crossword {
+    top: calc(var(--mobile-art-width) * 19 / 537);
+    left: 50%;
+    translate: -50%;
+    width: calc(var(--mobile-art-width) * .603);
+  }
+  .crossword-clues {
+    position: relative;
+    inset: auto;
+    padding-block: 15px 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .crossword-clues button { min-height: 30px; }
+  .about-photo {
+    top: calc(var(--mobile-art-width) * .83);
+    left: calc(50% + var(--mobile-x, 0px));
+    translate: -50%;
+    width: min(120px, 33vw);
+    height: auto;
+    aspect-ratio: var(--photo-width) / var(--photo-height);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-reveals [data-reveal] { transition: none; transform: none; }
+}
+
+.crossword-note {
+  position: absolute;
+  top: 2.93cqw;
+  left: 1.81cqw;
+  width: 31.17cqw;
+  margin: 0;
+  rotate: -4.33deg;
+  color: #1a0000;
+  font: 600 5.34cqw/1.05 "Darker Grotesque", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.crossword-note span:last-child { display: none; }
+@media (hover: none) {
+  .crossword-note span:first-child { display: none; }
+  .crossword-note span:last-child { display: inline; }
+}
+@media (max-width: 760px) {
+  .about-scene.has-clue-reveal .about-reveals {
+    position: fixed;
+    inset: auto 0 max(14px, env(safe-area-inset-bottom));
+    height: 150px;
+    z-index: 5;
+  }
+  .about-scene.has-clue-reveal .about-photo {
+    top: auto;
+    bottom: 0;
+    max-height: 145px;
+    object-fit: contain;
+    background: #fff7f5;
+  }
 }
