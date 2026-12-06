@@ -10,7 +10,7 @@ const words = [
   { key: "travel", label: "Travel", letters: "TRAVEL", x: 14.94, y: 130.56, markerX: -2, markerY: 111.40, description: "Travel photos of a lit tower and a fountain." },
   { key: "montreal", label: "Montréal", letters: "MONTRÉAL", x: 159.21, y: 57.40, markerX: 140.63, markerY: 39.46, description: "Two photos of parks in Montréal." },
   { key: "liu-wen", label: "Liu Wen", letters: "LIUWEN", x: 159.21, y: 200.52, markerX: 137.69, markerY: 187.30, description: "A portrait and a Vogue cover featuring Liu Wen." },
-  { key: "moviestarplanet", label: "MovieStarPlanet", letters: "MOVIESTARPLANET", x: -4.36, y: 302.75, markerX: -12, markerY: 282.59, description: "A group of colourful MovieStarPlanet avatars." }
+  { key: "moviestarplanet", label: "MovieStarPlanet", letters: "MOVIESTARPLANET", x: -4.36, y: 302.75, markerX: 0.51, markerY: 282.59, description: "A group of colourful MovieStarPlanet avatars." }
 ];
 
 const cellSize = 20.445;
