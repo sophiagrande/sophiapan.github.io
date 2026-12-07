@@ -485,7 +485,7 @@ img, video { display: block; max-width: 100%; }
   height: 100%;
   object-fit: cover;
 }
-.vietnam-microsite-art { background: #dbdbdb; }
+.vietnam-microsite-art { background: #eaeaea; }
 .vietnam-microsite .vietnam-microsite-art > img {
   position: absolute;
   inset: 6.51% 9.22% 6.65%;
