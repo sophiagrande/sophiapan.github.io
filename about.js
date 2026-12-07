@@ -4,17 +4,17 @@ const status = document.querySelector("#crossword-status");
 
 // Coordinates are relative to the board in About (final).
 const words = [
-  { key: "virgo", label: "Virgo", letters: "VIRGO", column: 3, row: 0, grid: "travel", markerX: 80.14, markerY: 109.04, down: true, description: "A Virgo image over the ocean." },
-  { key: "carrot-cake", label: "Carrot cake", letters: "CARROTCAKE", column: 4, row: 0, markerX: 252.21, markerY: -2, down: true, description: "Two photographs of carrot cake." },
-  { key: "wong-kar-wai", label: "Wong Kar-wai", letters: "WONGKARWAI", column: 3, row: 9, markerX: 213.25, markerY: 176.01, down: true, description: "Artwork from In the Mood for Love and Chungking Express." },
-  { key: "travel", label: "Travel", letters: "TRAVEL", column: 0, row: 0, grid: "travel", markerX: -2, markerY: 111.40, description: "Travel photos of a lit tower and a fountain." },
-  { key: "montreal", label: "Montréal", letters: "MONTRÉAL", column: 0, row: 2, markerX: 140.63, markerY: 39.46, description: "Two photos of parks in Montréal." },
-  { key: "liu-wen", label: "Liu Wen", letters: "LIUWEN", column: 0, row: 9, markerX: 137.69, markerY: 187.30, description: "A portrait and a Vogue cover featuring Liu Wen." },
-  { key: "moviestarplanet", label: "MovieStarPlanet", letters: "MOVIESTARPLANET", column: -8, row: 14, markerX: 0.51, markerY: 282.59, description: "A group of colourful MovieStarPlanet avatars." }
+  { key: "virgo", label: "Virgo", letters: "VIRGO", column: 3, row: 0, grid: "travel", markerX: 87.56, markerY: 114, down: true, description: "A Virgo image over the ocean." },
+  { key: "carrot-cake", label: "Carrot cake", letters: "CARROTCAKE", column: 4, row: 0, markerX: 252.56, markerY: 0, down: true, description: "Two photographs of carrot cake." },
+  { key: "wong-kar-wai", label: "Wong Kar-wai", letters: "WONGKARWAI", column: 3, row: 9, markerX: 231.56, markerY: 184, down: true, description: "Artwork from In the Mood for Love and Chungking Express." },
+  { key: "travel", label: "Travel", letters: "TRAVEL", column: 0, row: 0, grid: "travel", markerX: -0.44, markerY: 140, description: "Travel photos of a lit tower and a fountain." },
+  { key: "montreal", label: "Montréal", letters: "MONTRÉAL", column: 0, row: 2, markerX: 144.56, markerY: 67, description: "Two photos of parks in Montréal." },
+  { key: "liu-wen", label: "Liu Wen", letters: "LIUWEN", column: 0, row: 9, markerX: 144.56, markerY: 210, description: "A portrait and a Vogue cover featuring Liu Wen." },
+  { key: "moviestarplanet", label: "MovieStarPlanet", letters: "MOVIESTARPLANET", column: -8, row: 14, markerX: 0.56, markerY: 312, description: "A group of colourful MovieStarPlanet avatars." }
 ];
 
 const cellSize = 20.445;
-const origins = { main: [159.21, 16.51], travel: [14.94, 130.56] };
+const origins = { main: [170.76, 26.51], travel: [26.5, 140.56] };
 const cellKey = (grid, column, row) => `${grid}:${column},${row}`;
 const cells = new Map();
 

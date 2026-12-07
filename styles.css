@@ -497,6 +497,7 @@ img, video { display: block; max-width: 100%; }
 .about-scene {
   position: relative;
   isolation: isolate;
+  --about-photo-pink: #f8a7ad;
   scroll-margin-top: var(--work-header-height);
   width: min(100%, 1440px);
   margin-inline: auto;
@@ -517,14 +518,14 @@ img, video { display: block; max-width: 100%; }
   position: absolute;
   mix-blend-mode: color-burn;
   z-index: 2;
-  left: 38.75%;
-  top: calc(82 * 100cqw / 1440);
-  width: 22.4722%;
-  aspect-ratio: 324 / 406;
+  left: 38.1944%;
+  top: calc(73 * 100cqw / 1440);
+  width: 23.3333%;
+  aspect-ratio: 336 / 416;
   container-type: inline-size;
 }
 .crossword-word, .crossword-cell {
-  --cell-unit: calc(100cqw / 324);
+  --cell-unit: calc(100cqw / 336);
   position: absolute;
   left: calc(var(--x) * var(--cell-unit));
   top: calc(var(--y) * var(--cell-unit));
@@ -562,12 +563,12 @@ img, video { display: block; max-width: 100%; }
   position: absolute;
   left: calc(var(--marker-x) * var(--cell-unit));
   top: calc(var(--marker-y) * var(--cell-unit));
-  width: calc(25.704 * var(--cell-unit));
-  height: calc(26.003 * var(--cell-unit));
+  width: calc(21.6 * var(--cell-unit));
+  height: calc(21.852 * var(--cell-unit));
   display: grid;
   place-items: center;
   background: url("assets/about/number.svg") center / contain no-repeat;
-  font: 400 calc(14.944 * var(--cell-unit))/1 var(--mono);
+  font: 400 calc(12.558 * var(--cell-unit))/1 var(--mono);
 }
 .crossword-word.is-revealing { z-index: 1; }
 .crossword-word:focus-visible,
@@ -590,7 +591,7 @@ img, video { display: block; max-width: 100%; }
   text-align: left;
   cursor: pointer;
 }
-.crossword-clues button.is-revealing { text-decoration: underline; text-underline-offset: 2px; }
+.crossword-clues button.is-revealing { color: var(--about-photo-pink); font-weight: 700; text-decoration: none; }
 .about-reveals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .about-photo {
   position: absolute;
@@ -598,15 +599,15 @@ img, video { display: block; max-width: 100%; }
   top: calc(var(--photo-y) * 100cqw / 1440);
   width: calc(var(--photo-width) * 100cqw / 1440);
   height: calc(var(--photo-height) * 100cqw / 1440);
-  border: clamp(2px, .278cqw, 4px) solid #f8a7ad;
+  border: clamp(2px, .278cqw, 4px) solid var(--about-photo-pink);
   object-fit: cover;
   rotate: var(--photo-angle);
 }
 .virgo-photo { --photo-x: 342.14; --photo-y: 25.99; --photo-width: 198.358; --photo-height: 202.779; --photo-angle: 3.58deg; }
 .carrot-photo { --photo-x: 892.89; --photo-y: 73.63; --photo-width: 156.129; --photo-height: 170.752; --photo-angle: -1.97deg; --mobile-x: -48px; object-position: bottom; }
 .carrot-slice { --photo-x: 1038.65; --photo-y: 94.86; --photo-width: 110.812; --photo-height: 140.608; --photo-angle: 6.55deg; --mobile-x: 48px; object-position: bottom; }
-.travel-tower { --photo-x: 403.95; --photo-y: 107.78; --photo-width: 147.183; --photo-height: 196.244; --photo-angle: 2.89deg; --mobile-x: 48px; }
-.travel-fountain { --photo-x: 299.51; --photo-y: 197.25; --photo-width: 126.284; --photo-height: 168.378; --photo-angle: -3.85deg; --mobile-x: -48px; }
+.travel-tower { --photo-x: 393.95; --photo-y: 107.78; --photo-width: 147.183; --photo-height: 196.244; --photo-angle: 2.89deg; --mobile-x: 48px; }
+.travel-fountain { --photo-x: 289.51; --photo-y: 197.25; --photo-width: 126.284; --photo-height: 168.378; --photo-angle: -3.85deg; --mobile-x: -48px; }
 .montreal-park { --photo-x: 1094.64; --photo-y: 51.05; --photo-width: 137.023; --photo-height: 182.698; --photo-angle: 10.6deg; --mobile-x: 48px; }
 .montreal-lake { --photo-x: 936; --photo-y: 86.20; --photo-width: 160; --photo-height: 113; --photo-angle: -3.01deg; --mobile-x: -48px; object-position: center 65%; }
 .wong-poster { --photo-x: 226.97; --photo-y: 236.16; --photo-width: 159.325; --photo-height: 238.941; --photo-angle: -3.92deg; --mobile-x: -48px; }
@@ -636,10 +637,10 @@ img, video { display: block; max-width: 100%; }
     height: calc(var(--mobile-art-width) * 602 / 541);
   }
   .crossword {
-    top: calc(var(--mobile-art-width) * 19 / 541);
+    top: calc(var(--mobile-art-width) * 10 / 541);
     left: 50%;
     translate: -50%;
-    width: calc(var(--mobile-art-width) * .598);
+    width: calc(var(--mobile-art-width) * 336 / 541);
   }
   .crossword-clues {
     position: relative;
@@ -664,13 +665,13 @@ img, video { display: block; max-width: 100%; }
 
 .crossword-note {
   position: absolute;
-  top: 2.93cqw;
-  left: 1.81cqw;
-  width: 31.17cqw;
+  top: 10.7cqw;
+  left: 6.9cqw;
+  width: 30.06cqw;
   margin: 0;
   rotate: -4.33deg;
   color: #1a0000;
-  font: 600 5.34cqw/1.05 "Darker Grotesque", sans-serif;
+  font: 600 4.167cqw/1.05 "Darker Grotesque", sans-serif;
   text-align: center;
   text-transform: uppercase;
   pointer-events: none;
