@@ -185,7 +185,9 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   }
   gallery.addEventListener("pointerover", event => {
     const tile = event.target.closest(".project-tile");
-    if (!tile || tile.contains(event.relatedTarget) || reducedMotion.matches) return;
+    if (!tile || tile.contains(event.relatedTarget)) return;
+    if (event.pointerType === "mouse") hovered = true;
+    if (reducedMotion.matches) return;
     const title = tile.querySelector(".tile-title");
     const caption = title.parentElement;
     const distance = title.getBoundingClientRect().right - caption.getBoundingClientRect().right;
@@ -201,20 +203,18 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   });
   gallery.addEventListener("pointerout", event => {
     const tile = event.target.closest(".project-tile");
-    if (!tile || tile.contains(event.relatedTarget) || !titleMotion) return;
+    if (!tile || tile.contains(event.relatedTarget)) return;
+    if (event.pointerType === "mouse" && !gallery.contains(event.relatedTarget?.closest?.(".project-tile"))) {
+      hovered = false;
+      if (!drag) postponeMotion(200);
+    }
+    if (!titleMotion) return;
     const title = tile.querySelector(".tile-title");
     const from = getComputedStyle(title).transform;
     clearTitle();
     title.animate([{ transform: from }, { transform: "none" }], { duration: 300, easing: "ease-out" });
   });
 
-  gallery.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") hovered = true;
-  });
-  gallery.addEventListener("pointerleave", () => {
-    hovered = false;
-    if (!drag) postponeMotion();
-  });
   gallery.addEventListener("focusout", () => postponeMotion());
   gallery.addEventListener("dragstart", event => event.preventDefault());
   gallery.addEventListener("pointerdown", event => {
