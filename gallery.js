@@ -4,7 +4,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   const mobile = matchMedia("(max-width: 700px)");
   const behavior = () => reducedMotion.matches ? "instant" : "smooth";
   const offset = panel => panel.getBoundingClientRect().left - gallery.getBoundingClientRect().left + gallery.scrollLeft;
-  const projectIndex = document.querySelector(".project-index");
+  const projectIndex = document.querySelector(".work-tools .project-index");
   const panels = [...gallery.children];
   const thumbnailBar = document.querySelector("[data-gallery-thumbnails]");
 

@@ -473,6 +473,7 @@ img, video { display: block; max-width: 100%; }
 .vietnam-cover { --panel-ratio: 943 / 537; }
 .vietnam-poster { --panel-ratio: 2.40661; }
 .vietnam-social { --panel-ratio: 2.21375; }
+.vietnam-microsite { --panel-ratio: 976 / 538; }
 .vietnam-suitcase { --panel-ratio: .80669; }
 .vietnam-suitcase-interior { --panel-ratio: .80378; }
 .vietnam-stories { --panel-ratio: 1.73048; }
@@ -484,6 +485,23 @@ img, video { display: block; max-width: 100%; }
   height: 100%;
   object-fit: cover;
 }
+.vietnam-microsite-art { background: #dbdbdb; }
+.vietnam-microsite .vietnam-microsite-art > img {
+  position: absolute;
+  inset: 6.51% 9.22% 6.65%;
+  width: 81.56%;
+  height: 86.84%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.vietnam-microsite-art video {
+  position: absolute;
+  inset: 12.695% auto auto 19.348%;
+  width: 61.325%;
+  height: 69.532%;
+  object-fit: contain;
+}
+.vietnam-microsite .case-caption p { max-width: 36ch; }
 .vietnam-credits { margin-left: 13.67%; }
 .vietnam-suitcase .case-caption p,
 .vietnam-zine .case-caption p { max-width: 247px; }
