@@ -591,7 +591,7 @@ img, video { display: block; max-width: 100%; }
   text-align: left;
   cursor: pointer;
 }
-.crossword-clues button.is-revealing { color: var(--about-photo-pink); font-weight: 700; text-decoration: none; }
+.crossword-clues:has(button.is-revealing) li:not(:has(button.is-revealing)) { opacity: .25; }
 .about-reveals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .about-photo {
   position: absolute;
