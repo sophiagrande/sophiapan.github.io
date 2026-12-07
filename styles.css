@@ -871,3 +871,57 @@ img, video { display: block; max-width: 100%; }
   .play-caption .play-swipe-hint { display: block; color: #755e5e; font-size: 14px; }
   .crossword-clues button { min-height: 44px; }
 }
+
+@media (min-width: 701px) {
+  .work-page {
+    --index-gutter: clamp(22px, 3.4722vw, 96px);
+    --index-menu: clamp(105px, 12.2222vw, 320px);
+    --index-type: clamp(14px, 1.1111vw, 26px);
+    --compact-header-height: clamp(56px, 4.7222vw, 122px);
+    --work-header-height: clamp(66px, 7.014vw, 180px);
+    --nav-offset: clamp(23px, 2.3611vw, 62px);
+  }
+
+  .work-index-page, .about-page, .play-page, .contact-page {
+    --work-header-height: var(--compact-header-height);
+  }
+
+  .work-page .brand { margin-top: clamp(14px, 1.4583vw, 38px); }
+  .work-page .brand img { width: clamp(38px, 4.2361vw, 110px); }
+  .work-page .site-nav { gap: clamp(22px, 3.4vw, 88px); }
+  .work-page .site-nav, .case-page .case-back { margin-top: var(--nav-offset); }
+  .project-index { gap: clamp(3px, .2778vw, 8px); }
+  .strip-controls button { width: clamp(20px, 1.6667vw, 44px); }
+  .work-gallery { gap: min(.6944vw, 20px); }
+  .project-strip { --thumbnail-base: max(160px, min(21.8056vw, 52dvh, 628px)); }
+
+  .case-page {
+    --work-header-height: clamp(66px, 6.875vw, 176px);
+    --case-caption-size: clamp(14px, 1.0417vw, 24px);
+    --case-copy-space: clamp(115px, 10vw, 230px);
+  }
+  .case-strip {
+    --case-vertical-space: calc(100dvh - var(--work-header-height) - var(--case-copy-space));
+    --case-image-height: max(175px, min(37.2917vw, 960px, var(--case-vertical-space)));
+  }
+  .ferry-video {
+    width: min(100%, 66.389vw, 1720px, max(350px, calc((100dvh - var(--work-header-height) - var(--case-copy-space)) * 16 / 9)));
+  }
+  .ferry-caption .case-summary { max-width: min(90%, 36ch); }
+  .vietnam-suitcase .case-caption p,
+  .vietnam-zine .case-caption p { max-width: min(90%, 34ch); }
+
+  .play-content { --play-row-height: max(255px, min(27.4306vw, 55dvh, 680px)); }
+  .play-row { grid-template-columns: clamp(160px, 15.625vw, 400px) minmax(0, 1fr); }
+  .play-caption {
+    max-width: min(100% - 10px, 32ch);
+    font-size: clamp(14px, 1.0417vw, 24px);
+  }
+}
+
+@media (min-width: 761px) {
+  .about-scene {
+    width: min(100%, 2400px, max(1440px, calc((100dvh - var(--work-header-height)) * 1440 / 665)));
+  }
+  .crossword-clues { font-size: clamp(14px, 1.1111cqw, 26px); }
+}
