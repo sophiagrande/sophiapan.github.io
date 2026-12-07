@@ -99,6 +99,13 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
     cancelAnimationFrame(glideFrame);
   }
 
+  if (gallery.classList.contains("case-strip")) {
+    document.querySelector(".case-start")?.addEventListener("click", () => {
+      postponeMotion();
+      gallery.scrollTo({ left: 0, behavior: behavior() });
+    });
+  }
+
   function cloneTile(panel) {
     const copy = panel.cloneNode(true);
     copy.removeAttribute("id");

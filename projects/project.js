@@ -23,6 +23,26 @@ if (project) {
     layout.querySelector(".project-intro > p").textContent = "Case study coming soon.";
   }
 
+  const strip = layout.querySelector(".case-strip");
+  if (strip) {
+    const startButton = document.createElement("button");
+    startButton.type = "button";
+    startButton.className = "case-start";
+    startButton.textContent = "Back to start";
+    startButton.setAttribute("aria-controls", "case-gallery");
+    strip.id = "case-gallery";
+    layout.prepend(startButton);
+  }
+
+  history.scrollRestoration = "manual";
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    for (const gallery of article.querySelectorAll(".case-strip, .case-media-row")) {
+      gallery.scrollTo({ left: 0, behavior: "instant" });
+    }
+  });
+
   article.replaceChildren(layout);
   document.title = `${project.title} — Sophia Pan`;
 }
