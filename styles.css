@@ -217,17 +217,21 @@ img, video { display: block; max-width: 100%; }
 .case-page .site-footer { display: none; }
 .case-start {
   position: absolute;
-  top: var(--nav-offset, 23px);
+  top: clamp(46px, 4.9306vw, 130px);
   right: var(--index-gutter);
   z-index: 1;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #755e5e;
+  color: var(--ink);
+  opacity: .25;
   font: var(--index-type)/1.2 "Times New Roman", serif;
   cursor: pointer;
 }
-.case-start:is(:hover, :focus-visible) { color: var(--ink); }
+.case-start:is(:hover, :focus-visible, :active) { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-start { transition: opacity 220ms ease-out; }
+}
 @media (max-width: 700px) {
   .case-start { display: none; }
 }

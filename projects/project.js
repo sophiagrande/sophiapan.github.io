@@ -28,7 +28,7 @@ if (project) {
     const startButton = document.createElement("button");
     startButton.type = "button";
     startButton.className = "case-start";
-    startButton.textContent = "Back to start";
+    startButton.textContent = "Back to Start";
     startButton.setAttribute("aria-controls", "case-gallery");
     strip.id = "case-gallery";
     layout.prepend(startButton);

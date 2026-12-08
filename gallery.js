@@ -5,6 +5,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   const behavior = () => reducedMotion.matches ? "instant" : "smooth";
   const offset = panel => panel.getBoundingClientRect().left - gallery.getBoundingClientRect().left + gallery.scrollLeft;
   const projectIndex = document.querySelector(".work-tools .project-index");
+  const isCaseStrip = gallery.classList.contains("case-strip");
   const panels = [...gallery.children];
   const thumbnailBar = document.querySelector("[data-gallery-thumbnails]");
 
@@ -99,10 +100,20 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
     cancelAnimationFrame(glideFrame);
   }
 
-  if (gallery.classList.contains("case-strip")) {
+  if (isCaseStrip) {
     document.querySelector(".case-start")?.addEventListener("click", () => {
       postponeMotion();
       gallery.scrollTo({ left: 0, behavior: behavior() });
+    });
+    gallery.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") hovered = true;
+    });
+    gallery.addEventListener("pointerleave", () => {
+      hovered = false;
+      if (!drag) postponeMotion(200);
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) postponeMotion();
     });
   }
 
@@ -142,10 +153,12 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   function tick(time) {
     const elapsed = Math.min(time - previousTime, 32);
     previousTime = time;
-    if (following && !hovered && !drag && !document.hidden &&
+    const end = gallery.scrollWidth - gallery.clientWidth;
+    if ((following || (isCaseStrip && driftPosition < end)) && !hovered && !drag && !document.hidden &&
         !gallery.contains(document.activeElement) && time >= resumeAt) {
       speed += (.033 - speed) * Math.min(elapsed / 180, 1);
-      driftPosition = scrollAt(driftPosition + speed * elapsed);
+      const nextPosition = driftPosition + speed * elapsed;
+      driftPosition = scrollAt(isCaseStrip ? Math.min(nextPosition, end) : nextPosition);
     } else {
       driftPosition = gallery.scrollLeft;
       speed = 0;
@@ -155,7 +168,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
 
   function startMotion() {
     cancelAnimationFrame(driftFrame);
-    if (projectIndex && !mobile.matches && !reducedMotion.matches) {
+    if ((projectIndex || isCaseStrip) && !mobile.matches && !reducedMotion.matches) {
       previousTime = performance.now();
       driftFrame = requestAnimationFrame(tick);
     }
