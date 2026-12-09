@@ -253,7 +253,7 @@ img, video { display: block; max-width: 100%; }
 .case-booth { --panel-ratio: .96224; }
 .case-studio { --panel-ratio: .94030; }
 .case-photostrip { --panel-ratio: .5625; }
-.case-photostrip video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.case-photostrip video { width: 100%; height: 100%; object-fit: contain; background: #000; pointer-events: none; }
 .case-art {
   position: relative;
   height: var(--case-image-height);
