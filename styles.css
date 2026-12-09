@@ -536,6 +536,7 @@ img, video { display: block; max-width: 100%; }
   position: relative;
   isolation: isolate;
   --about-photo-pink: #f8a7ad;
+  --about-copy-size: clamp(14px, calc(15 * 100cqw / 1440), 24px);
   scroll-margin-top: var(--work-header-height);
   width: min(100%, 1440px);
   margin-inline: auto;
@@ -550,9 +551,9 @@ img, video { display: block; max-width: 100%; }
   left: var(--index-gutter);
   display: grid;
   justify-items: start;
-  gap: clamp(4px, .4028cqw, 10px);
+  gap: clamp(4px, .4167cqw, 10px);
   color: #000;
-  font: clamp(14px, 1.1111cqw, 26px)/1.2 "Times New Roman", serif;
+  font: var(--about-copy-size)/1.2 "Times New Roman", serif;
 }
 .about-links a { text-decoration: none; }
 .about-links:has(a:focus-visible) a:not(:focus-visible) { opacity: .25; }
@@ -636,7 +637,7 @@ img, video { display: block; max-width: 100%; }
   z-index: 3;
   left: 65.9722%;
   top: calc(256 * 100cqw / 1440);
-  font: clamp(12px, 1.1111cqw, 16px)/1.05 "Times New Roman", serif;
+  font: var(--about-copy-size)/1.05 "Times New Roman", serif;
 }
 .crossword-clues h2 { font-size: inherit; margin: 0 0 .45em; }
 .crossword-clues ol { margin: 0 0 .65em; padding-left: 1.35em; }
@@ -684,6 +685,7 @@ img, video { display: block; max-width: 100%; }
   .about-scene {
     --mobile-art-width: min(390px, calc(100vw - 30px));
     --about-links-space: 52px;
+    --about-copy-size: 15px;
     aspect-ratio: auto;
     padding: calc(var(--about-links-space) + var(--mobile-art-width) * 602 / 541) var(--index-gutter) 0;
     overflow: visible;
@@ -692,7 +694,6 @@ img, video { display: block; max-width: 100%; }
     top: 0;
     display: flex;
     gap: 20px;
-    font-size: 16px;
   }
   .about-links a {
     display: inline-flex;
@@ -716,7 +717,6 @@ img, video { display: block; max-width: 100%; }
     position: relative;
     inset: auto;
     padding-block: 15px 0;
-    font-size: 16px;
     line-height: 1.55;
   }
   .crossword-clues button { min-height: 30px; }
@@ -993,5 +993,4 @@ img, video { display: block; max-width: 100%; }
   .about-scene {
     width: min(100%, 2400px, max(1440px, calc((100dvh - var(--work-header-height)) * 1440 / 665)));
   }
-  .crossword-clues { font-size: clamp(14px, 1.1111cqw, 26px); }
 }
