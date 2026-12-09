@@ -543,6 +543,26 @@ img, video { display: block; max-width: 100%; }
   overflow: clip;
   container-type: inline-size;
 }
+.about-links {
+  position: absolute;
+  z-index: 3;
+  top: calc(81 * 100cqw / 1440);
+  left: var(--index-gutter);
+  display: grid;
+  justify-items: start;
+  gap: clamp(4px, .4167cqw, 10px);
+  color: #000;
+  font: clamp(14px, 1.0417cqw, 24px)/1.2 "Times New Roman", serif;
+}
+.about-links a { text-decoration: none; }
+.about-links:has(a:focus-visible) a:not(:focus-visible) { opacity: .25; }
+@media (hover: hover) {
+  .about-links:has(a:hover) a:not(:hover) { opacity: .25; }
+  .about-links:has(a:hover) a:hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-links a { transition: opacity 220ms ease-out; }
+}
 .about-typewriter {
   position: absolute;
   left: 31.25%;
@@ -663,19 +683,31 @@ img, video { display: block; max-width: 100%; }
 @media (max-width: 760px) {
   .about-scene {
     --mobile-art-width: min(390px, calc(100vw - 30px));
+    --about-links-space: 52px;
     aspect-ratio: auto;
-    padding: calc(var(--mobile-art-width) * 602 / 541) var(--index-gutter) 0;
+    padding: calc(var(--about-links-space) + var(--mobile-art-width) * 602 / 541) var(--index-gutter) 0;
     overflow: visible;
   }
-  .about-typewriter {
+  .about-links {
     top: 0;
+    display: flex;
+    gap: 20px;
+    font-size: 16px;
+  }
+  .about-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .about-typewriter {
+    top: var(--about-links-space);
     left: 50%;
     translate: -50%;
     width: var(--mobile-art-width);
     height: calc(var(--mobile-art-width) * 602 / 541);
   }
   .crossword {
-    top: calc(var(--mobile-art-width) * 10 / 541);
+    top: calc(var(--about-links-space) + var(--mobile-art-width) * 10 / 541);
     left: 50%;
     translate: -50%;
     width: calc(var(--mobile-art-width) * 336 / 541);
@@ -689,7 +721,7 @@ img, video { display: block; max-width: 100%; }
   }
   .crossword-clues button { min-height: 30px; }
   .about-photo {
-    top: calc(var(--mobile-art-width) * .83);
+    top: calc(var(--about-links-space) + var(--mobile-art-width) * .83);
     left: calc(50% + var(--mobile-x, 0px));
     translate: -50%;
     width: min(120px, 33vw);
@@ -920,7 +952,7 @@ img, video { display: block; max-width: 100%; }
     --nav-offset: clamp(23px, 2.3611vw, 62px);
   }
 
-  .work-index-page, .about-page, .play-page, .contact-page {
+  .work-index-page, .about-page, .play-page {
     --work-header-height: var(--compact-header-height);
   }
 
