@@ -550,9 +550,9 @@ img, video { display: block; max-width: 100%; }
   left: var(--index-gutter);
   display: grid;
   justify-items: start;
-  gap: clamp(4px, .4167cqw, 10px);
+  gap: clamp(4px, .4028cqw, 10px);
   color: #000;
-  font: clamp(14px, 1.0417cqw, 24px)/1.2 "Times New Roman", serif;
+  font: clamp(14px, 1.1111cqw, 26px)/1.2 "Times New Roman", serif;
 }
 .about-links a { text-decoration: none; }
 .about-links:has(a:focus-visible) a:not(:focus-visible) { opacity: .25; }
