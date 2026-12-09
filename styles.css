@@ -1027,6 +1027,19 @@ img, video { display: block; max-width: 100%; }
 .artwork-viewer[data-artwork-type="social"] { color: var(--ink); }
 .artwork-viewer[data-artwork-type="social"]::backdrop { background: rgb(250 248 246 / .93); }
 body:has(.artwork-viewer[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .artwork-viewer, .artwork-viewer::backdrop {
+    opacity: 0;
+    transition: opacity 350ms ease, display 350ms allow-discrete, overlay 350ms allow-discrete;
+  }
+  .artwork-viewer[open], .artwork-viewer[open]::backdrop {
+    opacity: 1;
+    transition-duration: 420ms;
+  }
+  @starting-style {
+    .artwork-viewer[open], .artwork-viewer[open]::backdrop { opacity: 0; }
+  }
+}
 .artwork-close {
   position: absolute;
   top: 5px;

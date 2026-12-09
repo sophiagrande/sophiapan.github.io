@@ -69,10 +69,7 @@ if (project) {
     viewer.addEventListener("click", event => {
       if (event.target === viewer || event.target === content) viewer.close();
     });
-    viewer.addEventListener("close", () => {
-      content.replaceChildren();
-      opener?.focus({ preventScroll: true });
-    });
+    viewer.addEventListener("close", () => opener?.focus({ preventScroll: true }));
   }
 
   history.scrollRestoration = "manual";
