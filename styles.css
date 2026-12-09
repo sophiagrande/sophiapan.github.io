@@ -438,7 +438,7 @@ img, video { display: block; max-width: 100%; }
   .project-tile .tile-image { width: 100%; }
   .project-tile .tile-caption { padding-inline: var(--index-gutter); }
   .case-caption:not(.case-intro) { padding-inline: var(--index-gutter); }
-  .case-booth .case-art img, .case-studio .case-art img { left: 0; width: 100%; }
+  .case-strip :is(.case-booth, .case-studio) .case-art img { left: 0; width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1042,11 +1042,12 @@ body:has(.artwork-viewer[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .artwork-viewer-content { display: grid; place-items: center; max-width: 100%; }
-.artwork-viewer-content > img { max-height: var(--artwork-height); object-fit: contain; }
+.artwork-viewer-content > .case-panel { width: auto; }
 .artwork-viewer-content .case-art {
-  width: min(92vw, calc(var(--artwork-height) * 856.915 / 537));
+  --artwork-ratio: var(--panel-ratio, 1.59575);
+  width: min(92vw, calc(var(--artwork-height) * var(--artwork-ratio)));
   height: auto;
-  aspect-ratio: 856.915 / 537;
+  aspect-ratio: var(--artwork-ratio);
 }
 .artwork-viewer-content .work-tagline { color: white; }
 .artwork-viewer-content .social-post {

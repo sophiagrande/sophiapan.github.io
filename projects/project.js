@@ -52,11 +52,15 @@ if (project) {
       trigger.addEventListener("click", () => {
         opener = trigger;
         viewer.dataset.artworkType = artwork.dataset.artwork;
-        const enlarged = artwork.dataset.artwork === "photo"
-          ? photo.cloneNode(true)
-          : artwork.cloneNode(true);
+        const enlarged = artwork.cloneNode(true);
         enlarged.querySelector(".artwork-open")?.remove();
-        content.replaceChildren(enlarged);
+        if (artwork.dataset.artwork === "photo") {
+          const panel = artwork.closest(".case-panel").cloneNode(false);
+          panel.append(enlarged);
+          content.replaceChildren(panel);
+        } else {
+          content.replaceChildren(enlarged);
+        }
         viewer.showModal();
       });
     }
