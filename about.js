@@ -31,7 +31,9 @@ for (const word of words) {
       cells.set(key, { grid, column, row, x: originX + column * cellSize,
         y: originY + row * cellSize, letter, words: new Set() });
     }
-    cells.get(key).words.add(word.key);
+    const cell = cells.get(key);
+    cell.words.add(word.key);
+    if (index === 0) cell.isFirstLetter = true;
   });
 }
 
@@ -45,7 +47,11 @@ for (const cell of cells.values()) {
   tile.style.setProperty("--y", cell.y);
   tile.classList.toggle("right-edge", !cells.has(cellKey(cell.grid, cell.column + 1, cell.row)));
   tile.classList.toggle("bottom-edge", !cells.has(cellKey(cell.grid, cell.column, cell.row + 1)));
-  tile.textContent = cell.letter;
+  const letter = document.createElement("span");
+  letter.className = "crossword-letter";
+  letter.textContent = cell.letter;
+  tile.classList.toggle("is-first-letter", Boolean(cell.isFirstLetter));
+  tile.append(letter);
   cell.tile = tile;
   artwork.append(tile);
 }

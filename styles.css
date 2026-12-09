@@ -618,6 +618,7 @@ img, video { display: block; max-width: 100%; }
 .crossword-cell.right-edge::after { border-right-width: 1px; }
 .crossword-cell.bottom-edge::after { border-bottom-width: 1px; }
 .crossword-cell.is-revealing { background: #ff84c4; }
+.crossword-cell:not(.is-first-letter, .is-revealing) .crossword-letter { visibility: hidden; }
 .crossword-marker {
   position: absolute;
   left: calc(var(--marker-x) * var(--cell-unit));
