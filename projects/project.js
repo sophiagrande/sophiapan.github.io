@@ -34,6 +34,43 @@ if (project) {
     layout.prepend(startButton);
   }
 
+  const viewer = layout.querySelector(".artwork-viewer");
+  if (viewer) {
+    const content = viewer.querySelector(".artwork-viewer-content");
+    const close = viewer.querySelector(".artwork-close");
+    let opener;
+
+    for (const artwork of strip.querySelectorAll("[data-artwork]")) {
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "artwork-open";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      const photo = artwork.querySelector(".social-image, .work-image") ?? artwork.querySelector("img");
+      trigger.setAttribute("aria-label", `Enlarge artwork: ${photo.alt}`);
+      artwork.append(trigger);
+
+      trigger.addEventListener("click", () => {
+        opener = trigger;
+        viewer.dataset.artworkType = artwork.dataset.artwork;
+        const enlarged = artwork.dataset.artwork === "photo"
+          ? photo.cloneNode(true)
+          : artwork.cloneNode(true);
+        enlarged.querySelector(".artwork-open")?.remove();
+        content.replaceChildren(enlarged);
+        viewer.showModal();
+      });
+    }
+
+    close.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer || event.target === content) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      content.replaceChildren();
+      opener?.focus({ preventScroll: true });
+    });
+  }
+
   history.scrollRestoration = "manual";
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;

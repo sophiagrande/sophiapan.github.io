@@ -6,6 +6,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   const offset = panel => panel.getBoundingClientRect().left - gallery.getBoundingClientRect().left + gallery.scrollLeft;
   const projectIndex = document.querySelector(".work-tools .project-index");
   const isCaseStrip = gallery.classList.contains("case-strip");
+  const artworkViewer = isCaseStrip ? document.querySelector(".artwork-viewer") : null;
   const panels = [...gallery.children];
   const thumbnailBar = document.querySelector("[data-gallery-thumbnails]");
 
@@ -101,6 +102,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
   }
 
   if (isCaseStrip) {
+    artworkViewer?.addEventListener("close", () => postponeMotion());
     document.querySelector(".case-start")?.addEventListener("click", () => {
       postponeMotion();
       gallery.scrollTo({ left: 0, behavior: behavior() });
@@ -155,7 +157,7 @@ document.querySelectorAll(".work-gallery").forEach(gallery => {
     previousTime = time;
     const end = gallery.scrollWidth - gallery.clientWidth;
     if ((following || (isCaseStrip && driftPosition < end)) && !hovered && !drag && !document.hidden &&
-        !gallery.contains(document.activeElement) && time >= resumeAt) {
+        !artworkViewer?.open && !gallery.contains(document.activeElement) && time >= resumeAt) {
       speed += (.033 - speed) * Math.min(elapsed / 180, 1);
       const nextPosition = driftPosition + speed * elapsed;
       driftPosition = scrollAt(isCaseStrip ? Math.min(nextPosition, end) : nextPosition);
