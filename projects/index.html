@@ -5,10 +5,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project — Sophia Pan</title>
-  <link rel="stylesheet" href="../styles.css?v=bumble-photostrip-loop">
-  <script defer src="project.js?v=bumble-viewer-fade"></script>
+  <link rel="stylesheet" href="../styles.css?v=bumble-gallery">
+  <script defer src="project.js?v=bumble-gallery"></script>
   <script defer src="../site.js?v=about-links"></script>
-  <script defer src="../gallery.js?v=bumble-viewer"></script>
+  <script defer src="../gallery.js?v=bumble-gallery"></script>
 </head>
 <body class="work-page">
   <header class="site-header" data-site-header></header>
@@ -31,7 +31,7 @@
   <template id="bumble-template">
     <div class="work-gallery case-strip" role="region" aria-label="Bumble campaign gallery" tabindex="0">
       <section class="case-panel case-cover" data-label="Bumble campaign cover">
-        <div class="case-art work-bumble" data-artwork="cover">
+        <div class="case-art work-bumble">
           <img class="work-image" src="../assets/bumble/hero.png" alt="A bouquet between two people">
           <div class="work-notification">
             <img src="../assets/bumble/icon.png" alt="">
@@ -49,7 +49,7 @@
       <div class="case-media-row" role="region" aria-label="Bumble social media" tabindex="0">
         <section class="case-panel case-social" data-label="Instagram static posts">
           <div class="case-art social-art">
-            <figure class="social-post" data-artwork="social">
+            <figure class="social-post">
               <div class="social-chrome social-header"><img src="../assets/bumble/social-header.png" alt=""></div>
               <div class="social-photo">
                 <img class="social-image" src="../assets/bumble/social-one.png" alt="Two people making a heart with their hands in the mountains">
@@ -62,7 +62,7 @@
               </div>
               <div class="social-chrome social-footer"><img src="../assets/bumble/social-footer.png" alt=""></div>
             </figure>
-            <figure class="social-post" data-artwork="social">
+            <figure class="social-post">
               <div class="social-chrome social-header"><img src="../assets/bumble/social-header.png" alt=""></div>
               <div class="social-photo">
                 <img class="social-image" src="../assets/bumble/social-two.png" alt="Two people lying together in the grass">
@@ -89,7 +89,7 @@
       </div>
       <div class="case-media-row" role="region" aria-label="Matching Booth photos" tabindex="0">
         <figure class="case-panel case-booth" data-label="Matching Booth at Coachella">
-          <div class="case-art" data-artwork="photo">
+          <div class="case-art">
             <img src="../assets/bumble/booth-coachella.png" alt="The Bumble Matching Booth at Coachella" loading="lazy">
           </div>
           <figcaption class="case-caption">
@@ -98,7 +98,7 @@
           </figcaption>
         </figure>
         <figure class="case-panel case-studio" data-label="Matching Booth studio photo">
-          <div class="case-art" data-artwork="photo">
+          <div class="case-art">
             <img src="../assets/bumble/booth-studio.png" alt="Studio photograph of the front of the Bumble Matching Booth" loading="lazy">
           </div>
         </figure>
@@ -112,10 +112,6 @@
         </div>
       </figure>
     </div>
-    <dialog class="artwork-viewer" aria-label="Enlarged Bumble artwork">
-      <button type="button" class="artwork-close" aria-label="Close enlarged artwork" autofocus>×</button>
-      <div class="artwork-viewer-content"></div>
-    </dialog>
   </template>
   <template id="ferry-template">
     <section class="ferry-case">
